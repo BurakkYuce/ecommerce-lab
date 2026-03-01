@@ -1,0 +1,73 @@
+<div class="checkout-overlay">
+  <div class="checkout-modal">
+    <h3>Checkout</h3>
+
+    <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" formControlName="fullName" placeholder="John Doe" />
+        @if (checkoutForm.get('fullName')?.touched && checkoutForm.get('fullName')?.invalid) {
+          <span class="error">
+            @if (checkoutForm.get('fullName')?.hasError('required')) {
+              Full name is required.
+            } @else if (checkoutForm.get('fullName')?.hasError('minlength')) {
+              Name must be at least 3 characters.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" formControlName="email" placeholder="john@example.com" />
+        @if (checkoutForm.get('email')?.touched && checkoutForm.get('email')?.invalid) {
+          <span class="error">
+            @if (checkoutForm.get('email')?.hasError('required')) {
+              Email is required.
+            } @else if (checkoutForm.get('email')?.hasError('email')) {
+              Please enter a valid email address.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="address">Shipping Address</label>
+        <textarea id="address" formControlName="address" rows="3" placeholder="Full shipping address..."></textarea>
+        @if (checkoutForm.get('address')?.touched && checkoutForm.get('address')?.invalid) {
+          <span class="error">
+            @if (checkoutForm.get('address')?.hasError('required')) {
+              Address is required.
+            } @else if (checkoutForm.get('address')?.hasError('minlength')) {
+              Address must be at least 10 characters.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="cardNumber">Card Number</label>
+        <input id="cardNumber" formControlName="cardNumber" placeholder="1234567812345678" maxlength="16" />
+        @if (checkoutForm.get('cardNumber')?.touched && checkoutForm.get('cardNumber')?.invalid) {
+          <span class="error">
+            @if (checkoutForm.get('cardNumber')?.hasError('required')) {
+              Card number is required.
+            } @else if (checkoutForm.get('cardNumber')?.hasError('pattern')) {
+              Card number must be exactly 16 digits.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="checkout-total">
+        <span>Total:</span>
+        <strong class="text-green">${{ cartService.cartTotal() }}</strong>
+      </div>
+
+      <div class="checkout-actions">
+        <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
+        <button type="submit" class="btn-pay">Place Order</button>
+      </div>
+    </form>
+  </div>
+</div>

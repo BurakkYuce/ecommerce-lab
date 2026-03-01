@@ -1,0 +1,22 @@
+<div class="search-container">
+  <input
+    type="text"
+    [formControl]="searchControl"
+    placeholder="Search products (e.g., laptop, phone)..."
+    class="search-input"
+  />
+
+  @if (searchResults().length > 0) {
+    <ul class="dropdown-list">
+      @for (product of searchResults(); track product.id) {
+        <li (click)="selectProduct(product)" class="dropdown-item">
+          <img [src]="product.thumbnail" width="30" alt="thumbnail" />
+          <div class="item-info">
+            <span>{{ product.title }}</span>
+            <span class="item-price">${{ product.price }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
